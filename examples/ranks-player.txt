@@ -1,0 +1,54 @@
+// WorldEdit for building: add these lines to the [player] rank of serverutilities/server/ranks.txt.
+// What can be placed is limited by buildBlocks in config/worldedit/worldedit.cfg.
+// Operators also read the [player] lines: the three false ones need the lines of ranks-admin.txt in [admin].
+// Left to operators on purpose: regen, restore, schematics, super pickaxe, tree and item brushes, butcher, data cycler.
+worldedit.anyblock: false
+worldedit.wand: true
+worldedit.selection: true
+worldedit.analysis: true
+worldedit.cancel: true
+worldedit.help: true
+worldedit.global-mask: true
+worldedit.pattern: true
+worldedit.region.set: true
+worldedit.region.replace: true
+worldedit.region.walls: true
+worldedit.region.faces: true
+worldedit.region.hollow: true
+worldedit.region.line: true
+worldedit.region.curve: true
+worldedit.region.center: true
+worldedit.region.overlay: true
+worldedit.region.smooth: true
+worldedit.region.naturalize: true
+worldedit.region.stack: true
+worldedit.region.move: true
+worldedit.generation.cylinder: true
+worldedit.generation.sphere: true
+worldedit.generation.pyramid: true
+worldedit.fill: true
+worldedit.drain: true
+worldedit.removeabove: true
+worldedit.removebelow: true
+worldedit.removenear: true
+worldedit.replacenear: true
+worldedit.clipboard.copy: true
+worldedit.clipboard.cut: true
+worldedit.clipboard.paste: true
+worldedit.clipboard.rotate: true
+worldedit.clipboard.flip: true
+worldedit.clipboard.clear: true
+worldedit.history.undo: true
+worldedit.history.redo: true
+worldedit.history.undo.other: false
+worldedit.history.redo.other: false
+worldedit.brush.sphere: true
+worldedit.brush.cylinder: true
+worldedit.brush.set: true
+worldedit.brush.smooth: true
+worldedit.brush.clipboard: true
+worldedit.brush.options: true
+worldedit.tool.farwand: true
+worldedit.tool.info: true
+worldedit.tool.replacer: true
+worldedit.tool.lrbuild: true

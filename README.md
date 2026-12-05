@@ -1,3 +1,50 @@
+# WorldEdit GTNH - deco build fork
+
+Fork of [worldedit-gtnh](https://github.com/GTNewHorizons/worldedit-gtnh) for survival servers: players can use
+WorldEdit to build with deco blocks only, so it can't be used to cheat. Operators keep full WorldEdit.
+
+## Install
+
+This jar is the whole WorldEdit, don't add the regular one: remove any other WorldEdit jar first.
+Needs GTNHLib (already in GTNH), and ServerUtilities for the ranks.
+
+- **Server:** put the jar in `mods/`.
+- **Clients:** optional, only needed for the block menu. Same jar in `mods/`.
+- [WorldEditCUI Forge Edition](https://www.curseforge.com/projects/242932) works with it if
+  you want to see your selection.
+
+## Server setup
+
+1. Copy the `limits` block of [examples/worldedit.cfg](examples/worldedit.cfg) into `config/worldedit/worldedit.cfg`.
+   It is a GTNH 2.9 deco list (vanilla, Chisel, Ztones, ExU coloured blocks...), edit it as you like.
+   - `buildBlocks`: blocks players can place.
+   - `clearableBlocks`: blocks they can remove or replace but not place (terrain, plants).
+   - `copyBlocks`: ArchitectureCraft shapes, microblocks, LittleTiles and Carpenter's blocks. They can be copied and
+     pasted when everything inside them is a build block.
+2. With ServerUtilities ranks, add [examples/ranks-player.txt](examples/ranks-player.txt) to `[player]` and
+   [examples/ranks-admin.txt](examples/ranks-admin.txt) to `[admin]` in `serverutilities/server/ranks.txt`.
+3. `/we reload` after editing the list, restart after changing ranks.
+
+Players without `worldedit.anyblock` can then only place build blocks, only replace air, build blocks or clearable
+blocks, never touch a block with a tile entity, and never spawn entities. Undo and redo follow the same rules, and
+copy/paste leaves out anything that isn't allowed.
+
+## Block menu
+
+- Type a command without blocks (`//set`, `//walls`, `//brush sphere`) and a menu opens with the blocks you can use.
+- Click blocks to add them, `-` and `+` change their share (shift for steps of 1), `x` removes one. Done runs the command.
+- `?` works anywhere a block list goes: `//cyl ? 5 3`.
+- `//pattern` saves a mix, `#pattern` reuses it: `//replace stone #pattern`.
+- Presets: name a mix and press Save preset. Click a preset to load it, shift + right click to delete it.
+  They are saved on your side in `config/worldedit/menu-presets.txt`.
+
+## AI use
+
+This fork contains AI-generated code. I use LLMs as a tool to go faster: I don't do this full time, and it lets me
+turn ideas into something usable in the time I have. Everything was tested in game, and it runs on a GTNH 2.9 server.
+
+---
+
 <img src="https://raw.githubusercontent.com/EngineHub/WorldEdit/master/worldedit-logo.svg" alt="WorldEdit" width="400">
 
 [WorldEdit](https://github.com/EngineHub/WorldEdit/tree/forge-archive/1.7.10) for Minecraft 1.7.10, maintained for

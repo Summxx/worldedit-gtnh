@@ -1,0 +1,4 @@
+// WorldEdit: add these lines to the [admin] rank, they undo the limits [player] sets for everyone.
+worldedit.anyblock: true
+worldedit.history.undo.other: true
+worldedit.history.redo.other: true
