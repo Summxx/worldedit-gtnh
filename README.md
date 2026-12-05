@@ -15,15 +15,25 @@ Needs GTNHLib (already in GTNH), and ServerUtilities for the ranks.
 
 ## Server setup
 
-1. Copy the `limits` block of [examples/worldedit.cfg](examples/worldedit.cfg) into `config/worldedit/worldedit.cfg`.
-   It is a GTNH 2.9 deco list (vanilla, Chisel, Ztones, ExU coloured blocks...), edit it as you like.
+Singleplayer needs no setup: you are an operator, so you get the full WorldEdit. On a server, the server must have the
+mod; a client jar alone does nothing there.
+
+1. **Block list.** Copy the `limits` block of [examples/worldedit.cfg](examples/worldedit.cfg) into
+   `config/worldedit/worldedit.cfg`. It is a GTNH 2.9 deco list (vanilla, Chisel, Ztones, ExU coloured blocks...),
+   edit it as you like, then `/we reload`.
    - `buildBlocks`: blocks players can place.
    - `clearableBlocks`: blocks they can remove or replace but not place (terrain, plants).
    - `copyBlocks`: ArchitectureCraft shapes, microblocks, LittleTiles and Carpenter's blocks. They can be copied and
      pasted when everything inside them is a build block.
-2. With ServerUtilities ranks, add [examples/ranks-player.txt](examples/ranks-player.txt) to `[player]` and
-   [examples/ranks-admin.txt](examples/ranks-admin.txt) to `[admin]` in `serverutilities/server/ranks.txt`.
-3. `/we reload` after editing the list, restart after changing ranks.
+2. **Ranks.** GTNH ships with ServerUtilities ranks off: set `B:enabled=true` in the `ranks` block of
+   `serverutilities/serverutilities.cfg`. Without ranks, only operators can use WorldEdit.
+3. **Permissions.** In `serverutilities/server/ranks.txt`:
+   - add [examples/ranks-player.txt](examples/ranks-player.txt) to `[player]`: players get the building commands
+     (selection, set, walls, shapes, copy/paste, brushes, undo), limited to the block list. Regen, restore,
+     schematics and the super pickaxe stay for operators.
+   - add [examples/ranks-admin.txt](examples/ranks-admin.txt) to `[admin]`: operators also read the `[player]`
+     lines, these 3 lines give them back full WorldEdit.
+4. Restart the server.
 
 Players without `worldedit.anyblock` can then only place build blocks, only replace air, build blocks or clearable
 blocks, never touch a block with a tile entity, and never spawn entities. Undo and redo follow the same rules, and
