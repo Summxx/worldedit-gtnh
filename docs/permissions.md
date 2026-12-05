@@ -99,6 +99,7 @@ When a command lists two nodes, either one is enough.
 | `worldedit.navigation.thru.command` | [`//thru`](commands/thru.md) |
 | `worldedit.navigation.unstuck` | [`//unstuck`](commands/unstuck.md) |
 | `worldedit.navigation.up` | [`//up`](commands/up.md) |
+| `worldedit.pattern` | [`//pattern`](commands/pattern.md) |
 | `worldedit.regen` | [`//regen`](commands/regen.md) |
 | `worldedit.region.center` | [`//center`](commands/center.md) |
 | `worldedit.region.curve` | [`//curve`](commands/curve.md) |
@@ -159,7 +160,7 @@ These need no permission: [`//brush`](commands/brush.md), [`//tool none`](comman
 
 | Node | What it allows |
 |---|---|
-| `worldedit.anyblock` | Use the blocks the configuration disallows. |
+| `worldedit.anyblock` | Use the blocks the configuration disallows, and any block when the configuration lists `buildBlocks`. |
 | `worldedit.butcher.pets`, `.npcs`, `.golems`, `.animals`, `.ambient`, `.tagged`, `.armorstands` | The matching flags of [`//butcher`](commands/butcher.md). `.lightning` is checked for `-l`, which does nothing at the moment. |
 | `worldedit.history.undo.other`, `worldedit.history.redo.other` | Undo or redo another player's edits, with [`//undo`](commands/undo.md) and [`//redo`](commands/redo.md). |
 | `worldedit.limit.unrestricted` | Ignore the configured limits on changed blocks and on selection points, and turn off your own limit with [`//limit`](commands/limit.md). |

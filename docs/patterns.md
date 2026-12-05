@@ -36,6 +36,18 @@ The weights do not need to add up to 100. A block without a weight counts as 1.
 //set #clipboard
 ```
 
+**Your saved blocks.** `#pattern` stands for the blocks you chose with [`//pattern`](commands/pattern.md), in the block menu or typed:
+
+```
+//set #pattern
+```
+
+**The block menu.** `?` opens the menu and runs the command with what you choose there:
+
+```
+//cyl ? 5 3
+```
+
 ## Where this is used
 
 Commands name their argument `pattern` when they accept all of the above, and `block` when they want one block, for example [`//removenear`](commands/removenear.md).

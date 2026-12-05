@@ -46,6 +46,7 @@ import com.sk89q.worldedit.blocks.BlockType;
 import com.sk89q.worldedit.command.brigadier.CommandRegistry;
 import com.sk89q.worldedit.event.platform.PlatformReadyEvent;
 import com.sk89q.worldedit.extension.platform.Platform;
+import com.sk89q.worldedit.extent.validation.BuildTileData;
 import com.sk89q.worldedit.forge.compat.ArchitectureCraftBlockTransformHook;
 import com.sk89q.worldedit.forge.compat.CarpentersBlocksBlockTransformHook;
 import com.sk89q.worldedit.forge.compat.ForgeMultipartCompat;
@@ -71,6 +72,7 @@ import cpw.mods.fml.common.event.FMLServerStartedEvent;
 import cpw.mods.fml.common.event.FMLServerStoppingEvent;
 import cpw.mods.fml.common.eventhandler.Event.Result;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
+import cpw.mods.fml.relauncher.Side;
 
 /**
  * The Forge implementation of WorldEdit.
@@ -111,6 +113,7 @@ public class ForgeWorldEdit {
     @EventHandler
     public void preInit(FMLPreInitializationEvent event) {
         logger = event.getModLog();
+        logWarnings();
         // Setup working directory
         workingDir = new File(event.getModConfigurationDirectory() + File.separator + "worldedit");
         workingDir.mkdir();
@@ -120,6 +123,7 @@ public class ForgeWorldEdit {
 
         if (Loader.isModLoaded("ForgeMultipart")) {
             compat = new ForgeMultipartExistsCompat();
+            BuildTileData.setMicroMaterials(compat::microMaterialBlock);
             ForgeWorldData.getInstance()
                 .addBlockTransformHook((ForgeMultipartExistsCompat) compat);
         }
@@ -146,9 +150,36 @@ public class ForgeWorldEdit {
         }
     }
 
+    // WorldEdit logs through java.util.logging, which only reaches the console: warnings also go to the mod log
+    private static void logWarnings() {
+        java.util.logging.Logger.getLogger("com.sk89q.worldedit")
+            .addHandler(new java.util.logging.Handler() {
+
+                @Override
+                public void publish(java.util.logging.LogRecord record) {
+                    if (record.getLevel()
+                        .intValue() >= java.util.logging.Level.WARNING.intValue()) {
+                        logger.warn(record.getMessage(), record.getThrown());
+                    }
+                }
+
+                @Override
+                public void flush() {}
+
+                @Override
+                public void close() {}
+            });
+    }
+
     @EventHandler
     public void init(FMLInitializationEvent event) {
         MinecraftForge.EVENT_BUS.register(this);
+        PatternMenu.init();
+        // A client may have a CUI mod that owns this channel there
+        if (FMLCommonHandler.instance()
+            .getSide() == Side.SERVER) {
+            WECUIPacketHandler.init();
+        }
         proxy.registerHandlers();
     }
 

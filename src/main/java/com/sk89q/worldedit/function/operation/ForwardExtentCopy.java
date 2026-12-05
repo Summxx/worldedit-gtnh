@@ -57,6 +57,7 @@ public class ForwardExtentCopy implements Operation, AffectedCounter {
     private int repetitions = 1;
     private Mask sourceMask = Masks.alwaysTrue();
     private boolean removingEntities;
+    private boolean copyingEntities = true;
     private RegionFunction sourceFunction = null;
     private Transform transform = new Identity();
     private Transform currentTransform = null;
@@ -207,6 +208,15 @@ public class ForwardExtentCopy implements Operation, AffectedCounter {
     }
 
     /**
+     * Set whether the entities of the region are copied (and removed, see {@link #setRemovingEntities}).
+     *
+     * @param copyingEntities false to leave entities alone
+     */
+    public void setCopyingEntities(boolean copyingEntities) {
+        this.copyingEntities = copyingEntities;
+    }
+
+    /**
      * Get the number of affected objects.
      *
      * @return the number of affected
@@ -243,6 +253,9 @@ public class ForwardExtentCopy implements Operation, AffectedCounter {
 
             lastVisitor = blockVisitor;
             currentTransform = currentTransform.combine(transform);
+            if (!copyingEntities) {
+                return new DelegateOperation(this, blockVisitor);
+            }
             return new DelegateOperation(this, new OperationQueue(blockVisitor, entityVisitor));
         } else {
             return null;

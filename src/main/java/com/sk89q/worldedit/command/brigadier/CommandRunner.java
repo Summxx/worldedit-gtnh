@@ -37,6 +37,7 @@ import com.sk89q.worldedit.extension.platform.Actor;
 import com.sk89q.worldedit.extension.platform.CommandManager;
 import com.sk89q.worldedit.extension.platform.permission.PermissionNodes;
 import com.sk89q.worldedit.forge.ForgeWorldEdit;
+import com.sk89q.worldedit.forge.PatternMenu;
 import com.sk89q.worldedit.session.request.Request;
 import com.sk89q.worldedit.util.operation.OperationScheduler;
 
@@ -115,6 +116,8 @@ public final class CommandRunner {
             logCommand(call, logMode);
             handler.run(call);
             succeeded = true;
+        } catch (PatternMenuRequest e) {
+            PatternMenu.open((EntityPlayerMP) sender, session, PatternMenu.withSavedPattern(call.input()));
         } catch (CommandFailure e) {
             actor.printError(e.getMessage());
         } catch (Exception e) {

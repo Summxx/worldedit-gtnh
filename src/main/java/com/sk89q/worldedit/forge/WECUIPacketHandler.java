@@ -20,7 +20,6 @@ import java.nio.charset.Charset;
 
 import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.network.NetHandlerPlayServer;
-import net.minecraft.network.play.client.C17PacketCustomPayload;
 
 import com.sk89q.worldedit.LocalSession;
 
@@ -28,6 +27,7 @@ import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.common.network.FMLEventChannel;
 import cpw.mods.fml.common.network.FMLNetworkEvent.ServerCustomPacketEvent;
 import cpw.mods.fml.common.network.NetworkRegistry;
+import io.netty.buffer.ByteBuf;
 
 public class WECUIPacketHandler {
 
@@ -41,7 +41,6 @@ public class WECUIPacketHandler {
 
     @SubscribeEvent
     public void onPacketData(ServerCustomPacketEvent event) {
-        C17PacketCustomPayload rawPacket = (C17PacketCustomPayload) event.packet.toC17Packet();
         if (event.packet.channel()
             .equals(ForgeWorldEdit.CUI_PLUGIN_CHANNEL)) {
             EntityPlayerMP player = getPlayerFromEvent(event);
@@ -51,8 +50,11 @@ public class WECUIPacketHandler {
                 return;
             }
 
-            String text = new String(rawPacket.func_149558_e(), UTF_8_CHARSET);
-            session.handleCUIInitializationMessage(text);
+            // toC17Packet() only exists on the client, a dedicated server has to read the payload itself
+            ByteBuf payload = event.packet.payload();
+            byte[] data = new byte[payload.readableBytes()];
+            payload.getBytes(payload.readerIndex(), data);
+            session.handleCUIInitializationMessage(new String(data, UTF_8_CHARSET));
         }
     }
 

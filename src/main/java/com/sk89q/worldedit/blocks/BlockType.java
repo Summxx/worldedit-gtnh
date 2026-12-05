@@ -583,6 +583,17 @@ public enum BlockType {
     }
 
     /**
+     * Get a block's registry name, such as {@code minecraft:stone}.
+     *
+     * @param id the ID of the block
+     * @return the name, or null if it is unknown
+     */
+    public static @Nullable String registryName(int id) {
+        ModdedBlockProperties properties = moddedProperties;
+        return properties != null ? properties.getName(id) : null;
+    }
+
+    /**
      * Checks whether a block is a liquid.
      *
      * @param id the ID of the block

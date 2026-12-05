@@ -328,6 +328,9 @@ public final class CommandCall {
     }
 
     public Pattern parsePattern(String input) throws WorldEditException {
+        if (input.equals("?")) {
+            throw new PatternMenuRequest();
+        }
         try {
             return worldEdit.getPatternFactory()
                 .parseFromInput(input, parserContext());

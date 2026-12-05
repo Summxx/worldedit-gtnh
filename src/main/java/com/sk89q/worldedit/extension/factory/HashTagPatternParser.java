@@ -36,8 +36,18 @@ class HashTagPatternParser extends InputParser<Pattern> {
     @Override
     public Pattern parseFromInput(String input, ParserContext context) throws InputParseException {
         if (input.charAt(0) == '#') {
+            if (input.equals("#pattern")) {
+                LocalSession session = context.requireSession();
+                String saved = session == null ? null : session.getSavedPattern();
+                if (saved == null) {
+                    throw new InputParseException("To use #pattern, first choose blocks with //pattern");
+                }
+                return worldEdit.getPatternFactory()
+                    .parseFromInput(saved, context);
+            }
             if (!input.equals("#clipboard") && !input.equals("#copy")) {
-                throw new InputParseException("#clipboard or #copy is acceptable for patterns starting with #");
+                throw new InputParseException(
+                    "#clipboard, #copy or #pattern is acceptable for patterns starting with #");
             }
 
             LocalSession session = context.requireSession();

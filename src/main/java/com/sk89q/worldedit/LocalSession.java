@@ -74,6 +74,9 @@ public class LocalSession {
     private transient LinkedList<EditSession> history = new LinkedList<EditSession>();
     private transient int historyPointer = 0;
     private transient ClipboardHolder clipboard;
+    private transient String savedPattern;
+    private transient String patternCommand;
+    private transient int patternRequest;
     private transient int clipboardRequests;
     private transient int loadingRequest;
     private transient int historyHolds;
@@ -383,6 +386,50 @@ public class LocalSession {
     public World getSelectionWorld() {
         return selector.getIncompleteRegion()
             .getWorld();
+    }
+
+    /**
+     * Get the pattern that {@code #pattern} stands for.
+     *
+     * @return the pattern as typed, or null if none was saved
+     */
+    public @Nullable String getSavedPattern() {
+        return savedPattern;
+    }
+
+    /**
+     * Set the pattern that {@code #pattern} stands for.
+     *
+     * @param pattern the pattern as typed, or null for none
+     */
+    public void setSavedPattern(@Nullable String pattern) {
+        this.savedPattern = pattern;
+    }
+
+    /**
+     * Start asking the player for a pattern in the block menu, forgetting an earlier unanswered request.
+     *
+     * @param command a command to run with the answer, or null to only save the answer
+     * @return the number the answer must carry
+     */
+    public int askForPattern(@Nullable String command) {
+        this.patternCommand = command;
+        return ++patternRequest;
+    }
+
+    /**
+     * Get the command that waits for the answer to a request, once.
+     *
+     * @param request the number the answer carries
+     * @return the command, or null if none waits for this answer
+     */
+    public @Nullable String takePatternCommand(int request) {
+        if (request != patternRequest) {
+            return null;
+        }
+        String command = patternCommand;
+        patternCommand = null;
+        return command;
     }
 
     /**

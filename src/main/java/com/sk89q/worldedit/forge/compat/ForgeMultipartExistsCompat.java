@@ -20,6 +20,7 @@ import java.util.List;
 
 import javax.annotation.Nullable;
 
+import net.minecraft.block.Block;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.world.World;
@@ -33,6 +34,9 @@ import com.sk89q.worldedit.math.transform.AffineTransform;
 import com.sk89q.worldedit.math.transform.Transform;
 
 import codechicken.lib.vec.Rotation;
+import codechicken.microblock.BlockMicroMaterial;
+import codechicken.microblock.MicroMaterialRegistry;
+import codechicken.microblock.MicroMaterialRegistry.IMicroMaterial;
 import codechicken.multipart.MultipartHelper;
 import codechicken.multipart.TileMultipart;
 
@@ -48,6 +52,15 @@ public class ForgeMultipartExistsCompat implements ForgeMultipartCompat, BlockTr
             return normal;
         }
         return tile;
+    }
+
+    @Override
+    public String microMaterialBlock(String material) {
+        IMicroMaterial found = MicroMaterialRegistry.getMaterial(material);
+        if (!(found instanceof BlockMicroMaterial)) {
+            return null;
+        }
+        return Block.blockRegistry.getNameForObject(((BlockMicroMaterial) found).block());
     }
 
     @Override

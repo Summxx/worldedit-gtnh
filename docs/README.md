@@ -138,6 +138,7 @@ Server owners can change the limits and defaults, see [configuration](configurat
 | [`//cancel`](commands/cancel.md) | Stop your running and queued edits. |
 | [`//fast`](commands/fast.md) | Turn fast mode on or off. |
 | [`//gmask`](commands/gmask.md) | Limit all your edits to a mask. |
+| [`//pattern`](commands/pattern.md) | Choose the blocks that `#pattern` stands for, in the block menu or typed. |
 | [`//toggleplace`](commands/toggleplace.md) | Switch where things are placed. |
 | [`//searchitem`](commands/searchitem.md) | Search for a block or item by name. |
 | [`//help`](commands/help.md) | Show the commands and how to use them. |

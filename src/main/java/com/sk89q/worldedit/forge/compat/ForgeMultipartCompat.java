@@ -28,4 +28,13 @@ public interface ForgeMultipartCompat {
 
     void sendDescPacket(World world, TileEntity entity);
 
+    /**
+     * @param material a microblock material, as written in a part
+     * @return the registry name of the block it is made of, or null
+     */
+    @Nullable
+    default String microMaterialBlock(String material) {
+        return null;
+    }
+
 }

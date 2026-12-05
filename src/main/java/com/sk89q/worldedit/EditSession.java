@@ -42,6 +42,7 @@ import com.sk89q.worldedit.blocks.BlockType;
 import com.sk89q.worldedit.entity.BaseEntity;
 import com.sk89q.worldedit.entity.Entity;
 import com.sk89q.worldedit.event.extent.EditSessionEvent;
+import com.sk89q.worldedit.extension.platform.Actor;
 import com.sk89q.worldedit.extent.ChangeSetExtent;
 import com.sk89q.worldedit.extent.Extent;
 import com.sk89q.worldedit.extent.MaskingExtent;
@@ -52,6 +53,7 @@ import com.sk89q.worldedit.extent.inventory.BlockBag;
 import com.sk89q.worldedit.extent.inventory.BlockBagExtent;
 import com.sk89q.worldedit.extent.reorder.MultiStageReorder;
 import com.sk89q.worldedit.extent.validation.BlockChangeLimiter;
+import com.sk89q.worldedit.extent.validation.BuildBlocksExtent;
 import com.sk89q.worldedit.extent.validation.DataValidatorExtent;
 import com.sk89q.worldedit.extent.world.BlockQuirkExtent;
 import com.sk89q.worldedit.extent.world.ChunkLoadingExtent;
@@ -191,6 +193,7 @@ public class EditSession implements Extent {
             extent = cacheExtent = new LastAccessExtentCache(extent);
             extent = wrapExtent(extent, eventBus, event, Stage.BEFORE_CHANGE);
             extent = validator = new DataValidatorExtent(extent, world);
+            extent = keepToBuildBlocks(extent, event.getActor());
             extent = blockBagExtent = new BlockBagExtent(extent, blockBag);
 
             // This extent can be skipped by calling rawSetBlock()
@@ -218,6 +221,18 @@ public class EditSession implements Extent {
             this.bypassHistory = extent;
             this.bypassNone = extent;
         }
+    }
+
+    private static Extent keepToBuildBlocks(Extent extent, @Nullable Actor actor) {
+        if (actor == null) {
+            return extent;
+        }
+        LocalConfiguration config = WorldEdit.getInstance()
+            .getConfiguration();
+        if (!BuildBlocksExtent.appliesTo(actor, config)) {
+            return extent;
+        }
+        return BuildBlocksExtent.of(extent, config);
     }
 
     private Extent wrapExtent(Extent extent, EventBus eventBus, EditSessionEvent event, Stage stage) {

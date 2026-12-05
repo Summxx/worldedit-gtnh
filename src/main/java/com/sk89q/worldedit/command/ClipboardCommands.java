@@ -26,6 +26,7 @@ import net.minecraft.command.ICommandSender;
 import com.mojang.brigadier.CommandDispatcher;
 import com.sk89q.worldedit.EditSession;
 import com.sk89q.worldedit.EmptyClipboardException;
+import com.sk89q.worldedit.LocalConfiguration;
 import com.sk89q.worldedit.LocalSession;
 import com.sk89q.worldedit.Vector;
 import com.sk89q.worldedit.WorldEdit;
@@ -37,8 +38,12 @@ import com.sk89q.worldedit.command.brigadier.Nodes;
 import com.sk89q.worldedit.entity.Player;
 import com.sk89q.worldedit.extent.clipboard.BlockArrayClipboard;
 import com.sk89q.worldedit.extent.clipboard.Clipboard;
+import com.sk89q.worldedit.extent.validation.BuildBlocksExtent;
 import com.sk89q.worldedit.function.block.BlockReplace;
+import com.sk89q.worldedit.function.mask.AbstractExtentMask;
 import com.sk89q.worldedit.function.mask.Mask;
+import com.sk89q.worldedit.function.mask.Mask2D;
+import com.sk89q.worldedit.function.mask.MaskIntersection;
 import com.sk89q.worldedit.function.operation.ForwardExtentCopy;
 import com.sk89q.worldedit.function.operation.Operation;
 import com.sk89q.worldedit.function.pattern.Pattern;
@@ -123,6 +128,25 @@ public final class ClipboardCommands {
         ForwardExtentCopy copy = new ForwardExtentCopy(editSession, region, clipboard, region.getMinimumPoint());
         if (leavePattern != null) {
             copy.setSourceFunction(new BlockReplace(editSession, leavePattern));
+        }
+        LocalConfiguration config = worldEdit.getConfiguration();
+        if (BuildBlocksExtent.appliesTo(player, config)) {
+            // The clipboard only gets what this player could place: no chest, no machine, no entity
+            final BuildBlocksExtent rules = BuildBlocksExtent.of(editSession, config);
+            Mask placeable = new AbstractExtentMask(editSession) {
+
+                @Override
+                public boolean test(Vector vector) {
+                    return rules.canPlace(getExtent().getBlock(vector));
+                }
+
+                @Override
+                public Mask2D toMask2D() {
+                    return null;
+                }
+            };
+            mask = mask == null ? placeable : new MaskIntersection(mask, placeable);
+            copy.setCopyingEntities(false);
         }
         if (mask != null) {
             copy.setSourceMask(mask);

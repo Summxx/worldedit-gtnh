@@ -26,6 +26,8 @@ public class ClientProxy extends CommonProxy {
         FMLCommonHandler.instance()
             .bus()
             .register(new KeyHandler());
+        PatternMenu.channel()
+            .register(new PatternMenuClient());
     }
 
 }

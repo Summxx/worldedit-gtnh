@@ -24,16 +24,22 @@ import static com.sk89q.worldedit.command.brigadier.Nodes.word;
 import java.util.List;
 
 import net.minecraft.command.ICommandSender;
+import net.minecraft.entity.player.EntityPlayerMP;
+import net.minecraft.server.MinecraftServer;
 
 import com.mojang.brigadier.CommandDispatcher;
 import com.sk89q.worldedit.EditSession;
 import com.sk89q.worldedit.LocalConfiguration;
 import com.sk89q.worldedit.LocalSession;
 import com.sk89q.worldedit.WorldEdit;
+import com.sk89q.worldedit.WorldEditException;
 import com.sk89q.worldedit.blocks.ItemType;
+import com.sk89q.worldedit.command.brigadier.CommandFailure;
 import com.sk89q.worldedit.command.brigadier.Nodes;
+import com.sk89q.worldedit.command.util.CommandInput;
 import com.sk89q.worldedit.entity.Player;
 import com.sk89q.worldedit.extension.platform.Actor;
+import com.sk89q.worldedit.forge.PatternMenu;
 import com.sk89q.worldedit.function.mask.Mask;
 
 /**
@@ -44,6 +50,7 @@ import com.sk89q.worldedit.function.mask.Mask;
  * <li>{@code //cancel}: cancel your running and queued edits</li>
  * <li>{@code //fast [on|off]}: toggle fast mode</li>
  * <li>{@code //gmask [mask]}: set or clear the global mask</li>
+ * <li>{@code //pattern [pattern]}: choose the blocks that #pattern stands for, in the block menu or typed</li>
  * <li>{@code //toggleplace}: switch between your position and pos1 for placement</li>
  * <li>{@code //searchitem [-bi] <query>}: search for a block or item</li>
  * </ul>
@@ -70,6 +77,11 @@ public final class GeneralCommands {
                 .executes(run("worldedit.global-mask", c -> gmask(c.player(), c.session(), null)))
                 .then(word("mask")
                         .executes(run("worldedit.global-mask", c -> gmask(c.player(), c.session(), c.mask("mask"))))));
+
+        Nodes.register(dispatcher, literal("/pattern")
+                .executes(run("worldedit.pattern", c -> patternMenu(c.player(), c.session())))
+                .then(word("pattern")
+                        .executes(run("worldedit.pattern", c -> pattern(c.player(), c.session(), c.string("pattern"))))));
 
         Nodes.register(dispatcher, literal("/toggleplace")
                 .executes(run(null, c -> togglePlace(c.player(), c.session()))));
@@ -150,6 +162,25 @@ public final class GeneralCommands {
             session.setMask(mask);
             player.print("Global mask set.");
         }
+    }
+
+    private static void patternMenu(Player player, LocalSession session) {
+        EntityPlayerMP entity = MinecraftServer.getServer()
+            .getConfigurationManager()
+            .func_152612_a(player.getName());
+        if (entity != null) {
+            PatternMenu.open(entity, session, null);
+        }
+    }
+
+    private static void pattern(Player player, LocalSession session, String input) throws WorldEditException {
+        if (input.contains(PatternMenu.SAVED)) {
+            throw new CommandFailure(PatternMenu.SAVED + " can't be made of itself.");
+        }
+        CommandInput.pattern(player, input);
+        session.setSavedPattern(input);
+        player.print(
+            "Blocks saved. Use " + PatternMenu.SAVED + " where a pattern goes, as in //set " + PatternMenu.SAVED);
     }
 
     private static void togglePlace(Player player, LocalSession session) {

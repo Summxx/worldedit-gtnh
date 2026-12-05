@@ -115,6 +115,9 @@ public class ForgeConfiguration extends LocalConfiguration {
         for (int id : WorldEditConfig.Limits.disallowedBlocks) {
             disallowedBlocks.add(id);
         }
+        buildBlocks = new HashSet<String>(Arrays.asList(WorldEditConfig.Limits.buildBlocks));
+        clearableBlocks = new HashSet<String>(Arrays.asList(WorldEditConfig.Limits.clearableBlocks));
+        copyBlocks = new HashSet<String>(Arrays.asList(WorldEditConfig.Limits.copyBlocks));
 
         wandItem = WorldEditConfig.Tools.wandItem;
         requireWandTag = WorldEditConfig.Tools.requireWandTag;

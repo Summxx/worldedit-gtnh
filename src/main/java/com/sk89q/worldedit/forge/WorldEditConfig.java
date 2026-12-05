@@ -172,6 +172,26 @@ public final class WorldEditConfig {
         @Config.Comment("The IDs of the blocks players can not place with WorldEdit.")
         @Config.Reloadable(RELOAD)
         public static int[] disallowedBlocks = LocalConfiguration.defaultDisallowedBlocks;
+
+        @Config.Comment({ "Names of the only blocks that players without the worldedit.anyblock permission can place,",
+            "such as minecraft:stonebrick. They can only replace air, these blocks and the clearableBlocks,",
+            "and can't change blocks with a tile entity or create entities. Nothing is restricted while this is empty." })
+        @Config.DefaultStringList({})
+        @Config.Reloadable(RELOAD)
+        public static String[] buildBlocks;
+
+        @Config.Comment("With buildBlocks, names of blocks those players can also remove or replace, but not place.")
+        @Config.DefaultStringList({})
+        @Config.Reloadable(RELOAD)
+        public static String[] clearableBlocks;
+
+        @Config.Comment({
+            "With buildBlocks, names of blocks that keep a material in a tile entity: ArchitectureCraft shapes,",
+            "ForgeMultipart microblocks, LittleTiles, Carpenter's blocks. Those players can copy, move and stack them",
+            "when every material inside is one of the buildBlocks. They can't be typed in a command." })
+        @Config.DefaultStringList({})
+        @Config.Reloadable(RELOAD)
+        public static String[] copyBlocks;
     }
 
     @Config(

@@ -52,6 +52,20 @@ public abstract class LocalConfiguration {
 
     public boolean profile = false;
     public Set<Integer> disallowedBlocks = new HashSet<Integer>();
+    /**
+     * The registry names of the only blocks players without {@code worldedit.anyblock} can place and
+     * replace. Empty for no restriction.
+     */
+    public Set<String> buildBlocks = new HashSet<String>();
+    /**
+     * With {@link #buildBlocks}, the registry names of the blocks with a tile entity (shapes, microblocks)
+     * those players can copy, as long as every material in them is a building block.
+     */
+    public Set<String> copyBlocks = new HashSet<String>();
+    /**
+     * With {@link #buildBlocks}, the registry names of the blocks those players can also replace.
+     */
+    public Set<String> clearableBlocks = new HashSet<String>();
     public int defaultChangeLimit = -1;
     public int maxChangeLimit = -1;
     public int defaultMaxPolygonalPoints = -1;

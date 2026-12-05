@@ -17,12 +17,14 @@
 package com.sk89q.worldedit.command.brigadier;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
 import net.minecraft.command.ICommandSender;
+import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.util.ChatComponentText;
 import net.minecraft.util.EnumChatFormatting;
 
@@ -37,6 +39,8 @@ import com.mojang.brigadier.context.ParsedCommandNode;
 import com.mojang.brigadier.tree.ArgumentCommandNode;
 import com.mojang.brigadier.tree.CommandNode;
 import com.mojang.brigadier.tree.LiteralCommandNode;
+import com.sk89q.worldedit.forge.ForgeWorldEdit;
+import com.sk89q.worldedit.forge.PatternMenu;
 
 /**
  * Small helpers that keep the command trees short: node builders, flags, aliases and a usage message for commands that
@@ -264,9 +268,12 @@ public final class Nodes {
 
     // ------------------------------------------------------------------ usage
 
+    /** The arguments that are blocks to place. */
+    private static final List<String> PATTERN_ARGUMENTS = Arrays.asList("pattern", "to", "from-or-to");
+
     /**
      * Put this on a literal that can not be run on its own, such as {@code //brush} or {@code //sphere}: typing it by
-     * itself lists what can follow it.
+     * itself lists what can follow it. When the blocks to place are what is missing, the block menu opens instead.
      */
     public static final Command<ICommandSender> USAGE = ctx -> {
         ICommandSender sender = FlaggedSender.unwrap(ctx.getSource());
@@ -275,6 +282,14 @@ public final class Nodes {
             .getNode();
         if (node.getRedirect() != null) {
             node = node.getRedirect();
+        }
+        if (sender instanceof EntityPlayerMP && takesPatternNext(node)) {
+            EntityPlayerMP player = (EntityPlayerMP) sender;
+            String command = ctx.getInput()
+                .trim() + " "
+                + PatternMenu.SAVED;
+            PatternMenu.open(player, ForgeWorldEdit.inst.getSession(player), command);
+            return 0;
         }
         send(sender, EnumChatFormatting.RED, "Usage:");
         for (String line : usageLines(
@@ -285,6 +300,18 @@ public final class Nodes {
         }
         return 0;
     };
+
+    /**
+     * @return true if what is missing after the node is the blocks to place
+     */
+    private static boolean takesPatternNext(CommandNode<ICommandSender> node) {
+        for (CommandNode<ICommandSender> child : node.getChildren()) {
+            if (child instanceof ArgumentCommandNode && PATTERN_ARGUMENTS.contains(child.getName())) {
+                return true;
+            }
+        }
+        return false;
+    }
 
     private static void send(ICommandSender sender, EnumChatFormatting color, String text) {
         ChatComponentText message = new ChatComponentText(text);

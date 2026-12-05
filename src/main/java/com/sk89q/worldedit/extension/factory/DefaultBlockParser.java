@@ -22,6 +22,7 @@ import com.sk89q.worldedit.NotABlockException;
 import com.sk89q.worldedit.WorldEdit;
 import com.sk89q.worldedit.WorldEditException;
 import com.sk89q.worldedit.blocks.BaseBlock;
+import com.sk89q.worldedit.blocks.BlockID;
 import com.sk89q.worldedit.blocks.BlockType;
 import com.sk89q.worldedit.blocks.ClothColor;
 import com.sk89q.worldedit.blocks.MobSpawnerBlock;
@@ -36,6 +37,7 @@ import com.sk89q.worldedit.extension.input.NoMatchException;
 import com.sk89q.worldedit.extension.input.ParserContext;
 import com.sk89q.worldedit.extension.platform.Actor;
 import com.sk89q.worldedit.extension.platform.Capability;
+import com.sk89q.worldedit.extent.validation.BuildBlocksExtent;
 import com.sk89q.worldedit.internal.registry.InputParser;
 import com.sk89q.worldedit.world.World;
 
@@ -258,6 +260,11 @@ class DefaultBlockParser extends InputParser<BaseBlock> {
             && !actor.hasPermission("worldedit.anyblock")
             && worldEdit.getConfiguration().disallowedBlocks.contains(blockId)) {
             throw new DisallowedUsageException("You are not allowed to use '" + input + "'");
+        }
+        if (context.isRestricted() && blockId != BlockID.AIR
+            && BuildBlocksExtent.appliesTo(actor, worldEdit.getConfiguration())
+            && !BuildBlocksExtent.isBuildBlock(blockId, worldEdit.getConfiguration().buildBlocks)) {
+            throw new DisallowedUsageException("'" + input + "' is not one of the building blocks");
         }
 
         if (blockType == null) {
